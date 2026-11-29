@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/capsize-games/spikeforge-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/capsize-games/spikeforge-dashboard/actions/workflows/ci.yml)
 [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://capsizegames.com/discord)
-[![Status: pre-1.0](https://img.shields.io/badge/status-pre--1.0-orange.svg)](package.json)
+[![Status: pre-1.0](https://img.shields.io/badge/status-pre--1.0-orange.svg)](https://github.com/capsize-games/spikeforge-dashboard/releases)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/capsize-games/spikeforge-dashboard/pulls)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ![spikeforge dashboard](images/dashboard.png)
 
@@ -54,6 +54,15 @@ documentation change gets none. Contributors and coding agents should read
 are generated rather than edited.
 
 ## Desktop application
+
+> **Pre-release: no public desktop build is published yet.** Every
+> `desktop-v*` entry on the
+> [releases page](https://github.com/capsize-games/spikeforge-dashboard/releases)
+> is still a draft, so there is nothing downloadable for end users
+> today. The first published build will carry checksums and OS notes
+> and will only ship from a green `main`. Until then, run the
+> dashboard from source (`npm run dev`) or package it yourself with
+> the local-build steps below.
 
 SpikeForge Desktop packages this exact dashboard with a local, CPU-only
 SpikeForge engine. Electron supervises the engine on an ephemeral localhost

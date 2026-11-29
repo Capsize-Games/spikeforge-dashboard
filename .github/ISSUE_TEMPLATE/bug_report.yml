@@ -1,0 +1,50 @@
+name: Bug report
+description: Report something broken in the dashboard or desktop app.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Search [open issues](../../issues)
+        first — your bug may already be tracked.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: |
+        Dashboard version (`package.json`) or desktop tag
+        (e.g. `desktop-v0.2.10`). Say "dev (main)" when unreleased.
+      placeholder: e.g. 0.2.10, desktop-v0.2.10, dev (main)
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where does it break?
+      options:
+        - Browser dashboard (Vite dev or built app)
+        - Desktop app (Electron shell)
+        - End-to-end suite / backend provisioning
+        - Docs or website text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Smallest setup that triggers it (panel, dataset, engine version).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Browser console, terminal, or CI run link.
+      render: text

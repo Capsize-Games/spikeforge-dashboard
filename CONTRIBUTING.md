@@ -18,8 +18,9 @@ both are cached and gitignored.
 
 ## Workflow
 
-- `npm run build` — `tsc -b && vite build`. Must pass before you
-  are done. A change that compiles has not been shown to work; the
+- `npm run build` — `tsc -b && vite build`. Run the build, record
+  the result, keep working; CI and release automation enforces the
+  gate. A change that compiles has not been shown to work; the
   end-to-end suite is what shows it works.
 - `npm run desktop:test` — Electron shell helpers (`node --test`).
 - `npm run scripts:test` — tooling plus pure `src/` helpers.

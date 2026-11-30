@@ -19,7 +19,7 @@ end-to-end suite, which runs the built app against a real server.
 
 ```bash
 npm ci
-npm run build              # tsc -b && vite build; must pass before you are done
+npm run build              # tsc -b && vite build; run it, record the result, keep working — CI/release automation enforces the gate
 npm run desktop:test       # Electron shell helpers
 npm run scripts:test       # tooling + pure src/ helpers (node, TS, python)
 npm run e2e:typecheck      # type-checks the e2e suite (not covered by build)

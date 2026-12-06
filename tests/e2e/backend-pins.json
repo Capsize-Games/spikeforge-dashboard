@@ -4,10 +4,16 @@
     "This mirrors the last row of compatibility.json in capsize-games/spikeforge,",
     "which is the combination the Docker image and the desktop app ship. Bump",
     "these together with that file; tests/e2e/specs/smoke/protocol.spec.ts",
-    "asserts the running server reports the protocol version below."
+    "asserts the running server reports the protocol version below.",
+    "capsize-commons is a transitive dependency of spikeforge>=0.5.2 whose every",
+    "PyPI release is yanked, so bare resolution finds no candidate (PEP 592).",
+    "The exact == pin below still installs a yanked release and restores the",
+    "pre-yank resolution (newest satisfying 0.1.2). Drop it if upstream un-yanks",
+    "or publishes a newer release."
   ],
   "protocol_version": "1.1",
   "packages": {
+    "capsize-commons": "0.1.2",
     "spikeforge": "0.6.0",
     "spikeforge-targets": "0.2.2",
     "spikeforge-hub": "0.4.0",

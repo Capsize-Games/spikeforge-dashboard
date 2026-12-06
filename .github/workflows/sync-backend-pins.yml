@@ -40,6 +40,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        # `sync_backend_pins.mjs` imports `@capsizellc/commons/http`,
+        # so without this the scheduled run fails before it compares
+        # anything (see the automation triage for 2026-11-29).
+        run: npm ci
 
       - name: Update the pins from the engine manifest
         id: sync

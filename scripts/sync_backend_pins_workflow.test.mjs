@@ -16,6 +16,17 @@ const releaseWorkflow = ".github/workflows/desktop-release.yml";
 const workflow = readFileSync(new URL(
   "../.github/workflows/sync-backend-pins.yml", import.meta.url,
 ), "utf8");
+
+// The sync script imports `@capsizellc/commons/http`, so without an install
+// first the scheduled run dies with `Cannot find package` before comparing
+// anything. This pins the ordering: install, then the pins script.
+test("the scheduled sync installs dependencies before the pins script", () => {
+  const [before] = workflow.split(
+    "node scripts/sync_backend_pins.mjs | tee /tmp/sync.log",
+  );
+  assert.ok(before !== undefined, "the pins script step must exist");
+  assert.match(before, /run: npm ci/);
+});
 const marker = "      - name: Open or update the pull request for the bump";
 assert.ok(workflow.includes(marker), "the tested workflow step must exist");
 const step = workflow.split(marker)[1].split("        run: |\n")[1];

@@ -1,0 +1,56 @@
+/* --- keyboard-shortcuts reference (issue #76) --- */
+/* Card layout follows confirm.css; the list reuses the form-column rhythm. */
+
+.shortcuts-card {
+  width: 380px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.shortcuts-group {
+  margin-top: 12px;
+}
+
+.shortcuts-heading {
+  margin: 0;
+  font-size: var(--fs-secondary);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.shortcuts-list {
+  margin: 6px 0 0;
+}
+
+.shortcuts-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.shortcuts-keys {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  min-width: 132px;
+}
+
+.shortcuts-key {
+  padding: 1px 6px;
+  border: 1px solid var(--line-soft);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: var(--fs-micro);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.shortcuts-action {
+  margin: 0;
+  font-size: var(--fs-secondary);
+  line-height: 1.5;
+  color: var(--muted);
+}

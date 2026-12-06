@@ -6,7 +6,10 @@
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-![spikeforge dashboard](images/dashboard.png)
+![SpikeForge dashboard in Educational mode, showing the Model & Data panel (dataset, topology, neuron settings) and the Train & Inspect panel (training controls and encoding settings)](images/dashboard.png)
+
+*The dashboard in Educational mode, with the Model & Data and Train &
+Inspect panels visible.*
 
 The browser dashboard for the
 [spikeforge](https://github.com/capsize-games/spikeforge) spiking-neural-network
@@ -20,6 +23,52 @@ server over a versioned WebSocket protocol.
   [`protocol/README.md`](protocol/README.md) for the compatibility policy.
   `src/protocol/generated.ts` is generated from them, so edit the schemas,
   never the generated file.
+
+## Quickstart
+
+Pick the path that fits: the desktop app bundles its own engine, while
+the browser dashboard connects to a server you already run or to the
+shared hosted one.
+
+### SpikeForge Desktop (no setup)
+
+> **Pre-release: no public desktop build is published yet.** Every
+> `desktop-v*` entry on the
+> [releases page](https://github.com/capsize-games/spikeforge-dashboard/releases)
+> is still a draft, so there is nothing downloadable today. When
+> published, installers for 64-bit Linux and Windows will appear as
+> assets on that page. Until then, the only way to run the app is to
+> build it from source (see
+> [Desktop application](#desktop-application) below).
+
+SpikeForge Desktop is the easiest way to use the dashboard: it starts
+its own local, CPU-only SpikeForge engine and keeps datasets,
+checkpoints, and logs in the per-user application-data directory of
+your operating system. Publishing a model to the hub is only available
+here, not on the hosted dashboard.
+
+### Browser dashboard
+
+**Hosted (nothing to install).** Open
+[https://dash.spikeforge.net/](https://dash.spikeforge.net/) in any
+modern browser. The page connects to the shared hosted engine, so you
+can train and inspect without installing anything. Every visitor shares
+one saved-model folder there, so publishing a model to the hub is
+disabled on the hosted page — use SpikeForge Desktop for that.
+
+**Local (from source).** You need
+[Node 22](https://nodejs.org/) and a running SpikeForge server (see the
+[spikeforge](https://github.com/capsize-games/spikeforge) repository
+for the server setup). Then:
+
+```bash
+npm ci
+npm run dev    # dashboard at http://localhost:5173, engine at 127.0.0.1:8877
+```
+
+Open `http://localhost:5173` and the dashboard connects to the engine
+over `/ws` on the same origin. To point at an engine on another port,
+set `SPIKEFORGE_DEV_BACKEND` (see [`vite.config.ts`](vite.config.ts)).
 
 ## Development
 
@@ -92,6 +141,17 @@ This dashboard is the browser frontend for spikeforge, not an independently
 citable artifact — it doesn't carry its own CITATION.cff. If spikeforge is
 useful in your research, please cite the main repository:
 [capsize-games/spikeforge](https://github.com/capsize-games/spikeforge).
+
+## Community
+
+Questions and discussion live on
+[Discord](https://capsizegames.com/discord). Bugs and feature requests go
+through [issues](../../issues/new/choose): choose **Bug report** for
+something broken in the dashboard or desktop app, or **Feature request**
+for an improvement. For setup and pull-request expectations, see
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Report vulnerabilities privately as
+described in [`SECURITY.md`](SECURITY.md) — do not file them as public
+issues.
 
 ## License
 

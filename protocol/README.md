@@ -1,25 +1,25 @@
 # WebSocket protocol contract
 
 This directory mirrors the same `protocol/` directory in the main
-[spikeforge](https://github.com/capsize-games/spikeforge) repository, which is
+[spikeforge](https://github.com/Capsize-Games/spikeforge) repository, which is
 the **single source of truth** for the browser/server WebSocket protocol. The
 JSON Schema files here (draft 2020-12) are the only editable authority: in the
 main repository the Python pydantic models under `server/schemas/` are
 *checked against* these schemas via a parity test, and in this repository
 `src/protocol/generated.ts` is *derived* from them via codegen.
 
-- `protocol_version.txt` — the current version string. It is the single
+- `protocol_version.txt`: the current version string. It is the single
   source of `protocol_version` for the server, both envelopes, and codegen.
-- `envelope.schema.json` — the shared `$defs` vocabulary.
-- `client_message.schema.json` — the inbound (browser → server) envelope.
-- `server_message.schema.json` — the outbound (server → browser) envelope.
-- `payloads/*.schema.json` — the nested payload shapes.
-- `codegen/generate_ts.mjs` — emits `src/protocol/generated.ts`.
+- `envelope.schema.json`: the shared `$defs` vocabulary.
+- `client_message.schema.json`: the inbound (browser → server) envelope.
+- `server_message.schema.json`: the outbound (server → browser) envelope.
+- `payloads/*.schema.json`: the nested payload shapes.
+- `codegen/generate_ts.mjs`: emits `src/protocol/generated.ts`.
 
 ## How to change the contract
 
 **Additive is the default; breaking changes are a MAJOR bump.** Edit the
-schema in the main [spikeforge](https://github.com/capsize-games/spikeforge)
+schema in the main [spikeforge](https://github.com/Capsize-Games/spikeforge)
 repository first, let its parity test (`tests/test_protocol_schema_parity.py`)
 prove the Python models still agree, then mirror the schema change here and
 regenerate `src/protocol/generated.ts`.
@@ -44,11 +44,11 @@ When the version changes, update `protocol_version.txt` and the `const` in
 ## Regenerating the TypeScript
 
 ```bash
-npm install            # once, to pick up json-schema-to-typescript
+npm ci                 # once, to install json-schema-to-typescript
 npm run gen:protocol   # writes src/protocol/generated.ts
 ```
 
-CI enforces `git diff --exit-code src/protocol/generated.ts` after
+CI enforces `git diff --exit-code -- src/protocol/generated.ts` after
 `npm run gen:protocol`, so a schema change without regenerated types fails,
 and a generated-type change without a schema change fails too.
 
@@ -62,7 +62,5 @@ and a generated-type change without a schema change fails too.
 
 **Missing `protocol_version`.** An inbound message without
 `protocol_version` is rejected with a `type: "error"` message carrying
-`payload.code = "protocol_version_mismatch"`, exactly like a present value
-whose MAJOR component differs from the server's. (Phase 1 accepted a missing
-version as legacy `"0.x"` with a one-line deprecation log; that transition
-window is closed as of Phase 2.)
+`payload.code = "protocol_version_mismatch"`, matching the error returned
+when a message's MAJOR version differs from the server's.

@@ -32,14 +32,10 @@ shared hosted one.
 
 ### SpikeForge Desktop
 
-> **Pre-release: no public desktop build is published yet.** Every
-> `desktop-v*` entry on the
-> [releases page](https://github.com/Capsize-Games/spikeforge-dashboard/releases)
-> is still a draft, so there is no downloadable installer yet. When
-> published, installers for 64-bit Linux and Windows will ship from a
-> green `main` with checksums and OS notes on that page. Until then, use
-> the browser dashboard below or build the desktop app from source (see
-> [Desktop application](#desktop-application)).
+Public installers for 64-bit Linux (AppImage and `.tar.gz`) and Windows
+(installer `.exe` and portable `.zip`) are published on the
+[latest release page](https://github.com/Capsize-Games/spikeforge-dashboard/releases/latest)
+(currently `desktop-v0.2.12`). Each release includes checksums and OS notes.
 
 SpikeForge Desktop starts its own local, CPU-only SpikeForge engine and
 keeps datasets, checkpoints, and logs in your operating system's
@@ -109,9 +105,10 @@ are generated rather than edited.
 SpikeForge Desktop packages this dashboard with a local, CPU-only SpikeForge
 engine. Electron supervises the engine on an ephemeral localhost port;
 datasets, checkpoints, hub downloads, and logs live in the operating system's
-per-user application-data directory. No public desktop build is published yet
-(see [SpikeForge Desktop](#spikeforge-desktop)); until one ships, run the
-dashboard from source (`npm run dev`) or package it locally below.
+per-user application-data directory. Prebuilt installers for Linux and Windows
+are available on the
+[latest release page](https://github.com/Capsize-Games/spikeforge-dashboard/releases/latest),
+or you can build locally from source below.
 
 Release builds are produced natively on Linux and Windows by
 [`.github/workflows/desktop-release.yml`](.github/workflows/desktop-release.yml).

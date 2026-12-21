@@ -29,7 +29,7 @@ you in the release notes unless you ask us not to.
 In scope: the Electron shell and its engine supervision
 (`desktop/`), the packaged desktop builds, the hub publish and
 download client (`src/` hub flows), the WebSocket protocol
-handling, and the build/release workflows that sign and ship
+handling, and the build/release workflows that package and ship
 artifacts.
 
 Out of scope: the SpikeForge engine itself (report against

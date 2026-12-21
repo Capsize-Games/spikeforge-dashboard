@@ -1,4 +1,5 @@
-import { Heart } from "lucide-react";
+import { useState } from "react";
+import { Heart, Keyboard } from "lucide-react";
 
 import { LESSONS } from "../tour/lessons";
 import type { ExecutionMode } from "../types";
@@ -9,6 +10,7 @@ import { LanguageSelect } from "./LanguageSelect";
 import { ModeToggle } from "./ModeToggle";
 import { SessionContext } from "./SessionContext";
 import type { SessionFacts } from "./SessionContext";
+import { ShortcutsDialog } from "./ShortcutsDialog";
 import { TourLauncher } from "./TourLauncher";
 
 /** Where the project's donation page lives. */
@@ -44,6 +46,7 @@ export function TopBar({
   onOpenTour,
 }: Props) {
   const { t } = useI18n();
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   return (
     <header className="topbar">
       <div className="topbar-product">
@@ -59,6 +62,15 @@ export function TopBar({
           open={tourOpen}
           onToggle={onToggleTours}
           onOpen={onOpenTour}
+        />
+        <IconButton
+          icon={Keyboard}
+          label={t("shortcuts.title")}
+          onClick={() => setShortcutsOpen(true)}
+        />
+        <ShortcutsDialog
+          open={shortcutsOpen}
+          onClose={() => setShortcutsOpen(false)}
         />
         <LanguageSelect />
         <AccountControl />

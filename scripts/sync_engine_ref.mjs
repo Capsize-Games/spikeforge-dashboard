@@ -28,6 +28,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { fetchJson, HttpError } from "@capsizellc/commons/http";
+
 import { REPO_ROOT } from "../tests/e2e/support/env.mjs";
 
 const PINS_PATH = path.join(REPO_ROOT, "tests", "e2e", "backend-pins.json");
@@ -82,22 +84,26 @@ export function withRef(workflow, sha) {
 }
 
 /** Resolve `spikeforge-v<version>` to the commit it points at. */
-async function resolveTag(version) {
+export async function resolveTag(version, base = "https://api.github.com") {
   const tag = `spikeforge-v${version}`;
-  const url = `https://api.github.com/repos/${ENGINE_REPO}/commits/${tag}`;
+  const url = `${base}/repos/${ENGINE_REPO}/commits/${tag}`;
   const headers = { Accept: "application/vnd.github+json" };
   if (process.env.GH_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GH_TOKEN}`;
   }
-  const response = await fetch(url, { headers });
-  if (!response.ok) {
-    throw new Error(
-      `cannot resolve ${tag}: ${response.status} ${response.statusText}`,
-    );
+  try {
+    const { sha } = await fetchJson(url, { headers });
+    if (!sha) throw new Error(`${tag} resolved to no commit`);
+    return sha;
+  } catch (error) {
+    // Every failure names the tag: connection errors from `fetchJson`
+    // carry no response at all, and bare status lines do not say which
+    // release could not resolve.
+    if (error instanceof HttpError) {
+      throw new Error(`cannot resolve ${tag}: ${error.status} ${error.body}`);
+    }
+    throw new Error(`cannot resolve ${tag}: ${error.message}`);
   }
-  const { sha } = await response.json();
-  if (!sha) throw new Error(`${tag} resolved to no commit`);
-  return sha;
 }
 
 async function main() {

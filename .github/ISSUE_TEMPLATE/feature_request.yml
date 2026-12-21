@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a dashboard or desktop-app improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [open issues](../../issues) first — your idea may
+        already be proposed.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What cannot you do today, and who is blocked by it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: |
+        What should change? Name the panel, view, or shell surface.
+        Do not invent protocol versions, benchmarks, or audiences —
+        check the implemented behavior first.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Browser dashboard only
+        - Desktop app only
+        - Both dashboard and desktop
+        - Docs / contributor experience
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways to solve it, and why they fit worse.

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord community chat
+    url: https://capsizegames.com/discord
+    about: Quick questions and community discussion.
+  - name: Contributor guide
+    url: https://github.com/Capsize-Games/spikeforge-dashboard/blob/main/CONTRIBUTING.md
+    about: Setup, tests, and pull-request expectations.
+  - name: Security reports
+    url: https://github.com/Capsize-Games/spikeforge-dashboard/blob/main/SECURITY.md
+    about: Private reporting channel for vulnerabilities. Do not file public issues.

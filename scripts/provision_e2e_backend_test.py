@@ -134,5 +134,28 @@ class FailedVerificationTest(unittest.TestCase):
         self.assertEqual((self.installs, self.verifications), (1, 1))
 
 
+class YankedDependencyPinTest(unittest.TestCase):
+    """The yanked transitive dependency must stay exactly pinned.
+
+    Every capsize-commons release on PyPI is yanked, so bare resolution
+    finds no candidate and e2e provisioning fails before installing
+    anything (PEP 592). An exact ``==`` pin still installs a yanked
+    release, which is what restores the pre-yank resolution. If this
+    test fails, someone removed the pin: either upstream un-yanked (drop
+    the pin and this test) or e2e is red again.
+    """
+
+    def test_pypi_requirements_exactly_pin_the_yanked_dependency(self) -> None:
+        """capsize-commons is pinned exactly and installs before its dependent."""
+        import e2e_backend_pins as pins
+
+        requirements = pins.pypi_requirements(pins.load_pins())
+        self.assertIn("capsize-commons==0.1.2", requirements)
+        self.assertLess(
+            requirements.index("capsize-commons==0.1.2"),
+            requirements.index("spikeforge[nir]==0.6.0"),
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

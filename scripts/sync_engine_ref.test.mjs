@@ -5,6 +5,7 @@ import {
   currentRef,
   parseArgs,
   pinnedVersion,
+  resolveTag,
   withRef,
 } from "./sync_engine_ref.mjs";
 
@@ -57,4 +58,13 @@ test("parses arguments", () => {
     sha: "abc1234",
   });
   assert.throws(() => parseArgs(["--nope"]), /unknown argument/);
+});
+
+test("a failed tag lookup names the tag, not just the status", async () => {
+  // No server listens here, so the request fails without touching the
+  // network. The point is the message: it must name the release tag.
+  await assert.rejects(
+    resolveTag("0.0.0-no-such-release", "http://127.0.0.1:1"),
+    /spikeforge-v0\.0\.0-no-such-release/,
+  );
 });

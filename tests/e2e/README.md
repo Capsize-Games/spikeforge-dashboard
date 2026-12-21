@@ -55,14 +55,14 @@ Two sources are available:
   to catch an integration break in the core repo before it is published.
 
 `scripts/run_e2e_server.mjs` then starts the server through
-`desktop/backend_entry.py` — the same entry point the packaged desktop backend
-is frozen from — with `SPIKEFORGE_DASHBOARD_DIST` pointed at the freshly built
+`desktop/backend_entry.py` (the same entry point the packaged desktop backend
+is frozen from) with `SPIKEFORGE_DASHBOARD_DIST` pointed at the freshly built
 `dist/`. The dashboard and `/ws` are served from one origin, which is how Docker
 serves it and how the desktop app loads it. A Vite dev server with a proxy would
 test a topology nobody ships.
 
 Datasets and hub downloads are cached in `.e2e-data/` across runs. Anything the
-tests themselves write — checkpoints, pipelines, registries — goes to
+tests themselves write (checkpoints, pipelines, registries) goes to
 `.e2e-data/state/`, which is wiped at server start so no run inherits another
 run's state.
 
@@ -98,22 +98,18 @@ refusing to navigate away from the local app, and stopping its engine on quit.
 
 ## Electron test lifecycle
 
-Each Electron test starts a fresh application instance and closes it during that
-test's teardown. The cleanup also reaps Linux descendants so Chromium child
-processes cannot keep the Playwright worker's stdio open. This keeps failures
-and cleanup in one test from leaking into the next. On 2026-10-02, the focused shell and boot specs passed locally:
+Each Electron test starts a fresh application instance and closes it during
+teardown (`fixtures/dashboard.ts` and `support/electron.ts`). On Linux,
+teardown also reaps captured Electron and backend child processes so Chromium
+descendants cannot keep the Playwright worker's stdio open. This keeps failures
+and cleanup in one test from leaking into the next.
+
+On headless Linux without a display, run the Electron project under a virtual
+framebuffer (matching `.github/workflows/electron-e2e.yml`):
 
 ```bash
-xvfb-run -a npx playwright test --project=electron \
-  tests/e2e/specs/electron/shell.spec.ts \
-  tests/e2e/specs/smoke/boot.spec.ts
+xvfb-run -a npx playwright test --project=electron
 ```
-
-The focused run passed 11 tests. The complete Electron project also passed
-locally: `xvfb-run -a npx playwright test --project=electron` completed 39/39
-tests and exited without a worker-teardown timeout. The hosted Electron workflow
-must still pass before this lifecycle change is considered verified on the
-hosted runner.
 
 ## Writing a spec
 
@@ -143,10 +139,10 @@ Two selector conventions are in play:
 Canvases need `dashboard.expectCanvasDrawn()`. A visible `<canvas>` only proves
 the component mounted; reading its pixels proves the server's data arrived.
 
-For contracts the interface offers no way to drive — a malformed protocol
-frame, a missing version — use `dashboard.protocolExchange()`, which opens a raw
-socket from inside the page so the origin and any access token match the
-application's own.
+For contracts the interface offers no way to drive (such as a malformed
+protocol frame or a missing version), use `dashboard.protocolExchange()`, which
+opens a raw socket from inside the page so the origin and any access token
+match the application's own.
 
 ## Electron in a VS Code terminal
 

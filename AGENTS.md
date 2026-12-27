@@ -1,7 +1,7 @@
 # Agent guide — spikeforge-dashboard
 
 Instructions for any coding agent working in this repository. Not specific to
-one vendor; `CLAUDE.md` defers to this file.
+one vendor.
 
 ## What this repository is
 

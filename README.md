@@ -1,4 +1,10 @@
-# spikeforge-dashboard
+# spikeforge-dashboard (Deprecated / Archived)
+
+> **Status: Archived (2026-12-30).** This Electron / browser dashboard has been retired and replaced by **SpikeForge Studio**, our native C++23 desktop and Android application built on `VilePlatform::UiKit` with the in-process `nir-c-runtime` C11 engine and WebSocket Protocol v1.1 client.
+>
+> The open-source neuromorphic core remains actively maintained and publicly licensed under **BSD-3-Clause**:
+> - [`Capsize-Games/spikeforge`](https://github.com/Capsize-Games/spikeforge) — Python SNN interpreter, training, and WebSocket server
+> - [`Capsize-Games/nir-c-runtime`](https://github.com/Capsize-Games/nir-c-runtime) — Embedded C11 NIR runtime
 
 [![CI](https://github.com/Capsize-Games/spikeforge-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Capsize-Games/spikeforge-dashboard/actions/workflows/ci.yml)
 [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://capsizegames.com/discord)
